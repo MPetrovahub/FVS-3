@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 10-дневно Коледно предизвикателство (3. клас)</title>
+    <style>
+        /* =========================================================
+           1. ОСНОВНИ ПРОМЕНЛИВИ И КОЛЕДНА ТЕМА (БЕЗ ВЪНШНИ CDN)
+           ========================================================= */
+        :root {
+            --red: #C62828;
+            --red-dark: #8E0000;
+            --green: #1B5E20;
+            --green-mid: #2E7D32;
+            --green-light: #E8F5E9;
+            --blue: #1D4ED8;
+            --blue-light: #EFF6FF;
+            --purple: #7C3AED;
+            --purple-light: #F5F3FF;
+            --gold: #F59E0B;
+            --gold-light: #FEF3C7;
+            --cream: #FFFDF7;
+            --surface: #FFFFFF;
+            --text: #1E293B;
+            --text-muted: #475569;
+            --border: #E2E8F0;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.14), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(160deg, #0F3D1E 0%, #1B5E20 45%, #7F1D1D 100%);
+            color: var(--text);
+            line-height: 1.45;
+            min-height: 100vh;
+            padding-bottom: 56px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 20px 14px 0;
+        }
+
+        /* =========================================================
+           2. ЗАГЛАВНА КАРТА И ЗАДЪЛЖИТЕЛНИ ПОЛЕТА ЗА УЧЕНИКА
+           ========================================================= */
+        .hero-card {
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            color: #FFFFFF;
+            border-radius: var(--radius-lg);
+            padding: 26px 22px;
+            border: 3px solid var(--gold);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .hero-kicker {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.25);
+            color: #FDE68A;
+            border: 1px solid rgba(253, 230, 138, 0.6);
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .hero-card h1 {
+            font-size: clamp(1.45rem, 3.6vw, 2.25rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .hero-subtitle {
+            color: #FEE2E2;
+            font-size: 0.98rem;
+            margin-bottom: 18px;
+        }
+
+        .student-box {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 14px;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #FDE68A;
+            margin-bottom: 6px;
+        }
+
+        .field-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .req-star {
+            color: #FEF08A;
+            font-size: 1rem;
+        }
+
+        .field-group input,
+        .field-group select {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: var(--radius-sm);
+            border: 2.5px solid transparent;
+            background: #FFFFFF;
+            color: var(--text);
+            font-size: 1rem;
+            font-weight: 700;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .field-group input:focus,
+        .field-group select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35);
+        }
+
+        .input-error {
+            border-color: #EF4444 !important;
+            background-color: #FEF2F2 !important;
+            box-shadow: 0 0 0 4px rgba(254, 202, 202, 0.7) !important;
+        }
+
+        .student-note {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.86rem;
+            color: #FEF2F2;
+        }
+
+        .error-banner {
+            display: none;
+            background: #FFFFFF;
+            color: #B91C1C;
+            border: 2px solid #FCA5A5;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.86rem;
+        }
+
+        .error-banner.show {
+            display: inline-block;
+        }
+
+        /* =========================================================
+           3. КАРТА ЗА ОБЩ НАПРЕДЪК
+           ========================================================= */
+        .progress-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 18px 22px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--gold);
+        }
+
+        .progress-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .stats-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .stat-pill {
+            background: var(--green-light);
+            color: var(--green);
+            border: 1.5px solid #A5D6A7;
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+
+        .stat-pill.blue {
+            background: var(--blue-light);
+            color: var(--blue);
+            border-color: #BFDBFE;
+        }
+
+        .stat-pill.purple {
+            background: var(--purple-light);
+            color: var(--purple);
+            border-color: #DDD6FE;
+        }
+
+        .stat-pill.red {
+            background: #FEE2E2;
+            color: var(--red-dark);
+            border-color: #FCA5A5;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 18px;
+            background: #E2E8F0;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1.5px solid #CBD5E1;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--green-mid), var(--blue), var(--gold), var(--red));
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        .autosave-note {
+            margin-top: 8px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        /* =========================================================
+           4. СЕКЦИИ И ИНТЕРАКТИВНИ ТАБЛИЦИ
+           ========================================================= */
+        .section-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--green);
+            margin-bottom: 20px;
+        }
+
+        .section-card.reading {
+            border-top-color: var(--blue);
+        }
+
+        .section-card.home {
+            border-top-color: var(--purple);
+        }
+
+        .section-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .section-header h2 {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--green);
+        }
+
+        .section-card.reading .section-header h2 {
+            color: var(--blue);
+        }
+
+        .section-card.home .section-header h2 {
+            color: var(--purple);
+        }
+
+        .section-hint {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: var(--radius-md);
+            border: 2px solid #CBD5E1;
+        }
+
+        table {
+            width: 100%;
+            min-width: 780px;
+            border-collapse: collapse;
+            background: #FFFFFF;
+        }
+
+        thead th {
+            background: var(--green);
+            color: #FFFFFF;
+            padding: 10px 6px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            vertical-align: middle;
+        }
+
+        thead th:first-child {
+            text-align: left;
+            padding: 12px 14px;
+            min-width: 280px;
+            position: sticky;
+            left: 0;
+            z-index: 3;
+            background: var(--green);
+        }
+
+        thead th:last-child {
+            border-right: none;
+        }
+
+        .day-header-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 8px;
+            padding: 5px 4px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 0.85rem;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .day-header-btn:hover {
+            background: rgba(245, 158, 11, 0.45);
+        }
+
+        .day-header-btn:active {
+            transform: scale(0.95);
+        }
+
+        .day-count {
+            font-size: 0.7rem;
+            color: #FDE68A;
+            font-weight: 700;
+        }
+
+        tbody tr {
+            border-bottom: 1.5px solid var(--border);
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--cream);
+        }
+
+        tbody td {
+            padding: 8px 6px;
+            text-align: center;
+            border-right: 1px solid var(--border);
+        }
+
+        tbody td:last-child {
+            border-right: none;
+        }
+
+        tbody td.exercise-cell {
+            text-align: left;
+            padding: 10px 14px;
+            position: sticky;
+            left: 0;
+            z-index: 2;
+        }
+
+        tbody tr:nth-child(odd) td.exercise-cell {
+            background: #FFFFFF;
+        }
+
+        tbody tr:nth-child(even) td.exercise-cell {
+            background: var(--cream);
+        }
+
+        .ex-row-inner {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .ex-num {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: var(--red);
+            color: #FFFFFF;
+            font-weight: 900;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .ex-title {
+            font-weight: 800;
+            color: #0F172A;
+            font-size: 0.94rem;
+        }
+
+        .ex-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .check-cell-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 2px solid #CBD5E1;
+            background: #FFFFFF;
+            color: transparent;
+            font-size: 1.25rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.14s ease;
+        }
+
+        .check-cell-btn:hover {
+            border-color: var(--green-mid);
+            background: var(--green-light);
+        }
+
+        .check-cell-btn.checked {
+            background: var(--green-mid);
+            border-color: var(--green);
+            color: #FFFFFF;
+            box-shadow: 0 3px 8px rgba(27, 94, 32, 0.3);
+            transform: scale(1.04);
+        }
+
+        /* =========================================================
+           5. МИСИЯ 2: ЧЕТЕНЕ (10 СТРАНИЦИ × 10 ДНИ)
+           ========================================================= */
+        .reading-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .reading-day-btn {
+            background: var(--blue-light);
+            border: 2px solid #BFDBFE;
+            border-radius: var(--radius-md);
+            padding: 12px 10px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-align: center;
+            transition: all 0.15s ease;
+            color: #1E3A8A;
+        }
+
+        .reading-day-btn:hover {
+            border-color: var(--blue);
+            transform: translateY(-2px);
+        }
+
+        .reading-day-btn.checked {
+            background: var(--blue);
+            border-color: #1E40AF;
+            color: #FFFFFF;
+            box-shadow: 0 6px 14px rgba(29, 78, 216, 0.28);
+        }
+
+        .r-day {
+            font-size: 0.92rem;
+            font-weight: 900;
+        }
+
+        .r-pages {
+            font-size: 0.78rem;
+            font-weight: 700;
+            opacity: 0.9;
+        }
+
+        .r-mark {
+            font-size: 1.2rem;
+            margin-top: 2px;
+        }
+
+        /* =========================================================
+           6. МИСИЯ 3: 10 ПРЕДИЗВИКАТЕЛСТВА ЗА ПОДРЕЖДАНЕ И ПОМОЩ
+           ========================================================= */
+        .home-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .home-task-btn {
+            width: 100%;
+            text-align: left;
+            background: var(--purple-light);
+            border: 2px solid #DDD6FE;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: all 0.15s ease;
+            color: var(--text);
+        }
+
+        .home-task-btn:hover {
+            border-color: var(--purple);
+        }
+
+        .home-task-btn.checked {
+            background: #EDE9FE;
+            border-color: var(--purple);
+        }
+
+        .home-check {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 2px solid #A78BFA;
+            background: #FFFFFF;
+            color: transparent;
+            font-size: 1.1rem;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .home-task-btn.checked .home-check {
+            background: var(--purple);
+            border-color: #5B21B6;
+            color: #FFFFFF;
+        }
+
+        .home-day-badge {
+            display: inline-block;
+            background: var(--purple);
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 3px;
+        }
+
+        .home-title {
+            font-weight: 800;
+            font-size: 0.94rem;
+            color: #0F172A;
+        }
+
+        .home-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* =========================================================
+           7. ДОЛНИ БУТОНИ И ПРЕГЛЕД НА СНИМКАТА
+           ========================================================= */
+        .actions-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .btn {
+            cursor: pointer;
+            border: none;
+            font-weight: 800;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn:active {
+            transform: translateY(2px) scale(0.98);
+        }
+
+        .btn-copy {
+            background: linear-gradient(135deg, var(--gold) 0%, #D97706 100%);
+            color: #FFFFFF;
+            font-size: 1.05rem;
+            padding: 15px 28px;
+            box-shadow: 0 8px 20px rgba(217, 119, 6, 0.4);
+            border: 2px solid #FEF3C7;
+        }
+
+        .btn-copy:hover {
+            background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+        }
+
+        .btn-reset {
+            background: rgba(255, 255, 255, 0.16);
+            color: #FFFFFF;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            font-size: 0.9rem;
+            padding: 9px 18px;
+        }
+
+        .btn-reset:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .preview-card {
+            display: none;
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--gold);
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .preview-card.show {
+            display: block;
+        }
+
+        .preview-card h3 {
+            color: var(--green);
+            font-size: 1.15rem;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .preview-instruction {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .preview-instruction strong {
+            color: var(--red-dark);
+        }
+
+        .preview-image-wrap {
+            border: 2px solid #CBD5E1;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: #F8FAFC;
+        }
+
+        .preview-image-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        #copyToast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--green);
+            color: #FFFFFF;
+            border: 2px solid #A5D6A7;
+            font-weight: 800;
+            padding: 14px 24px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 60;
+            display: none;
+            text-align: center;
+            max-width: 92vw;
+            font-size: 0.96rem;
+        }
+
+        #copyToast.show {
+            display: block;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 70;
+            padding: 16px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #FFFFFF;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            border-top: 6px solid var(--red);
+        }
+
+        .modal-box h4 {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #0F172A;
+            margin-bottom: 8px;
+        }
+
+        .modal-box p {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-modal-cancel {
+            background: #E2E8F0;
+            color: #1E293B;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+        }
+
+        .btn-modal-confirm {
+            background: var(--red);
+            color: #FFFFFF;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 760px) {
+            .reading-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .home-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .student-box {
+                grid-template-columns: 1fr;
+            }
+            .hero-card {
+                padding: 20px 16px;
+            }
+            .section-card {
+                padding: 14px 12px;
+            }
+            .btn-copy {
+                width: 100%;
+                font-size: 0.96rem;
+                padding: 14px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="snowCanvas"></canvas>
+
+    <div id="copyToast">Снимката е готова! Прикачете я и я изпратете на m.petrova@7suvarna.com</div>
+
+    <!-- Прозорец за потвърждение при изтриване -->
+    <div class="modal-overlay" id="resetModal">
+        <div class="modal-box">
+            <h4>🔄 Започни отначало?</h4>
+            <p>Сигурни ли сте, че искате да изчистите всички отметки от трите коледни мисии?</p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-modal-cancel" id="cancelResetBtn">Отказ</button>
+                <button type="button" class="btn btn-modal-confirm" id="confirmResetBtn">Да, изчисти</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- Заглавна карта със задължителни полета -->
+        <header class="hero-card">
+            <span class="hero-kicker">Коледна мисия • 3. клас</span>
+            <h1>🎄 10-дневно Коледно предизвикателство</h1>
+            <p class="hero-subtitle">10 спортни упражнения на ден • 10 страници от любима книга на ден • 10 предизвикателства за подреждане и помощ у дома!</p>
+
+            <div class="student-box" id="studentBox">
+                <div class="field-group">
+                    <label for="studentName">Име и фамилия <span class="req-star">*</span></label>
+                    <input type="text" id="studentName" required placeholder="Въведи име и фамилия на ученика...">
+                </div>
+                <div class="field-group">
+                    <label for="studentClass">Клас <span class="req-star">*</span></label>
+                    <select id="studentClass" required>
+                        <option value="">— Избери клас —</option>
+                        <option value="3. А">3. А</option>
+                        <option value="3. Б">3. Б</option>
+                        <option value="3. В">3. В</option>
+                        <option value="3. Г">3. Г</option>
+                        <option value="3. Д">3. Д</option>
+                    </select>
+                </div>
+                <div class="field-group full">
+                    <label for="bookTitle">Любимата книга, която чета през ваканцията (по желание)</label>
+                    <input type="text" id="bookTitle" placeholder="Напр. „Пипи Дългото чорапче“, „Коледна песен“...">
+                </div>
+                <div class="student-note">
+                    <span>* Име, фамилия и клас са задължителни, за да направиш снимка на резултата.</span>
+                    <span id="nameErrorMsg" class="error-banner">Моля, въведи име и фамилия и избери клас!</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Индикатор за общ напредък -->
+        <section class="progress-card">
+            <div class="progress-top">
+                <div class="stats-group">
+                    <span class="stat-pill">🏃 Спорт: <strong id="sportDoneText">0 / 100</strong></span>
+                    <span class="stat-pill blue">📚 Четене: <strong id="readingDoneText">0 / 10</strong></span>
+                    <span class="stat-pill purple">🏠 Помощ: <strong id="homeDoneText">0 / 10</strong></span>
+                    <span class="stat-pill red">Общо: <strong id="totalDoneText">0 / 120</strong> (<strong id="totalPctText">0%</strong>)</span>
+                </div>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="autosave-note">
+                <span>💾 Напредъкът се запазва автоматично в това устройство.</span>
+                <span id="pagesReadText">Прочетени страници: 0 / 100</span>
+            </div>
+        </section>
+
+        <!-- МИСИЯ 1: 10 спортни упражнения × 10 дни -->
+        <section class="section-card">
+            <div class="section-header">
+                <h2>🏃 Мисия 1: 10 коледни спортни упражнения (всеки ден)</h2>
+                <span class="section-hint">💡 Натисни „Д1–Д10“, за да отметнеш целия ден наведнъж.</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr id="tableHeadRow">
+                            <th>🎅 Спортно упражнение (за 3. клас)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- МИСИЯ 2: 10 страници от любима книга × 10 дни -->
+        <section class="section-card reading">
+            <div class="section-header">
+                <h2>📚 Мисия 2: По 10 страници от любима книга на ден</h2>
+                <span class="section-hint">10 дни × 10 страници = 100 прочетени страници!</span>
+            </div>
+
+            <div class="reading-grid" id="readingGrid"></div>
+        </section>
+
+        <!-- МИСИЯ 3: 10 предизвикателства за подреждане на стаята и помощ -->
+        <section class="section-card home">
+            <div class="section-header">
+                <h2>🏠 Мисия 3: 10 предизвикателства за подреждане и помощ у дома</h2>
+                <span class="section-hint">По едно добро дело всеки ден от ваканцията!</span>
+            </div>
+
+            <div class="home-grid" id="homeGrid"></div>
+        </section>
+
+        <!-- Долни бутони -->
+        <section class="actions-panel">
+            <div class="actions-row">
+                <button type="button" class="btn btn-copy" id="copyResultBtn">📸 Копирай резултата и го изпрати на m.petrova@7suvarna.com</button>
+            </div>
+            <button type="button" class="btn btn-reset" id="resetBtn">🗑️ Изчисти всичко</button>
+        </section>
+
+        <!-- Секция за преглед на генерираната снимка -->
+        <section class="preview-card" id="previewCard">
+            <h3>✅ Снимката на резултата е готова!</h3>
+            <p class="preview-instruction">
+                Снимката е готова! Прикачете я и я изпратете на <strong>m.petrova@7suvarna.com</strong>
+            </p>
+            <div class="preview-image-wrap">
+                <img id="resultPreviewImg" alt="Снимка на резултата от Коледното предизвикателство за 3. клас">
+            </div>
+        </section>
+    </main>
+
+    <script>
+        /* =========================================================
+           ДАННИ И КОНСТАНТИ
+           ========================================================= */
+        const STORAGE_KEY = 'koledno_predizvikatelstvo_3klas_v1';
+        const NUM_DAYS = 10;
+
+        const EXERCISES = [
+            { title: '„Еленски скокове“', desc: '20 пъти „джъмпинг джак“ (подскоци с разтваряне на краката и пляскане с ръце над главата)' },
+            { title: '„Завърти снежинката“', desc: '15 кръга с ръце напред и 15 назад + 10 наклона встрани' },
+            { title: '„Джуджешки клякания“', desc: '15 клякания с изправен гръб и ръце напред' },
+            { title: '„Снежен планк“', desc: 'задържане в позиция „планк“ за 30 секунди' },
+            { title: '„Лицеви опори на Дядо Коледа“', desc: '8–10 лицеви опори (може и от колене или на стена)' },
+            { title: '„Северни напади“', desc: 'по 8 напади на всеки крак с изправен гръб' },
+            { title: '„Коледен спринт на място“', desc: '30 секунди бързо бягане на място с високо вдигнати колене' },
+            { title: '„Баланс на ледената пързалка“', desc: 'стой на един крак по 20 секунди на крак със затворени или отворени очи' },
+            { title: '„Подаване на подаръци“', desc: '15 коремни преси или „велосипед“ с крака за 30 секунди' },
+            { title: '„Коледно разтягане и дишане“', desc: '1 минута разтягане на ръце, гръб и крака + 5 дълбоки вдишвания' }
+        ];
+
+        const HOME_CHALLENGES = [
+            { title: 'Подреди си леглото', desc: 'Оправи завивката и възглавницата веднага след като станеш.' },
+            { title: 'Разчисти бюрото си', desc: 'Подреди учебниците, тетрадките, моливите и флумастерите на мястото им.' },
+            { title: 'Сгъни и подреди дрехите си', desc: 'Сгъни чистите дрехи или прибери разхвърляните в гардероба.' },
+            { title: 'Подреди играчките и игрите', desc: 'Прибери всички конструктори, топки и настолни игри в кутиите им.' },
+            { title: 'Помогни при подреждането на масата', desc: 'Подреди чиниите, приборите и салфетките преди обяд или вечеря.' },
+            { title: 'Почисти обувките си', desc: 'Подреди обувките в коридора и избърши своите.' },
+            { title: 'Избърши праха в стаята си', desc: 'С леко влажна кърпа почисти рафтовете и бюрото.' },
+            { title: 'Помогни с изнасянето на боклука', desc: 'Или сортирай хартията и пластмасата за рециклиране.' },
+            { title: 'Погрижи се за растенията или любимеца', desc: 'Полей цветята или помогни с храната/разходката на домашния любимец.' },
+            { title: 'Коледна изненада за родителите', desc: 'Направи нещо мило сам – подреди дневната, направи картичка или помогни в кухнята.' }
+        ];
+
+        const NUM_EXERCISES = EXERCISES.length;
+        const TOTAL_SPORT = NUM_EXERCISES * NUM_DAYS; // 100
+        const TOTAL_READING = NUM_DAYS;               // 10
+        const TOTAL_HOME = HOME_CHALLENGES.length;    // 10
+        const TOTAL_ALL = TOTAL_SPORT + TOTAL_READING + TOTAL_HOME; // 120
+
+        let state = {
+            name: '',
+            cls: '',
+            bookTitle: '',
+            grid: Array.from({ length: NUM_EXERCISES }, () => Array(NUM_DAYS).fill(false)),
+            reading: Array(NUM_DAYS).fill(false),
+            home: Array(TOTAL_HOME).fill(false)
+        };
+
+        /* =========================================================
+           ЗАРЕЖДАНЕ И ЗАПАЗВАНЕ (localStorage)
+           ========================================================= */
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (typeof parsed.name === 'string') state.name = parsed.name;
+                if (typeof parsed.cls === 'string') state.cls = parsed.cls;
+                if (typeof parsed.bookTitle === 'string') state.bookTitle = parsed.bookTitle;
+                if (Array.isArray(parsed.grid) && parsed.grid.length === NUM_EXERCISES) {
+                    state.grid = parsed.grid.map(row =>
+                        Array.isArray(row) && row.length === NUM_DAYS
+                            ? row.map(Boolean)
+                            : Array(NUM_DAYS).fill(false)
+                    );
+                }
+                if (Array.isArray(parsed.reading) && parsed.reading.length === NUM_DAYS) {
+                    state.reading = parsed.reading.map(Boolean);
+                }
+                if (Array.isArray(parsed.home) && parsed.home.length === TOTAL_HOME) {
+                    state.home = parsed.home.map(Boolean);
+                }
+            } catch (e) {
+                console.warn('Неуспешно зареждане от localStorage:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Неуспешно запазване в localStorage:', e);
+            }
+        }
+
+        function validateStudentInfo() {
+            const nameEl = document.getElementById('studentName');
+            const classEl = document.getElementById('studentClass');
+            const errEl = document.getElementById('nameErrorMsg');
+            const nameOk = nameEl.value.trim().length > 0;
+            const classOk = classEl.value.trim().length > 0;
+
+            nameEl.classList.toggle('input-error', !nameOk);
+            classEl.classList.toggle('input-error', !classOk);
+
+            if (!nameOk || !classOk) {
+                errEl.classList.add('show');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                setTimeout(() => (nameOk ? classEl : nameEl).focus(), 350);
+                return false;
+            }
+            errEl.classList.remove('show');
+            return true;
+        }
+
+        /* =========================================================
+           ИЗГРАЖДАНЕ НА ТРИТЕ МИСИИ
+           ========================================================= */
+        function buildSportTable() {
+            const headRow = document.getElementById('tableHeadRow');
+            const tbody = document.getElementById('tableBody');
+
+            while (headRow.children.length > 1) {
+                headRow.removeChild(headRow.lastChild);
+            }
+
+            for (let d = 0; d < NUM_DAYS; d++) {
+                const th = document.createElement('th');
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'day-header-btn';
+                btn.dataset.day = d;
+                btn.title = `Отметни или изчисти Ден ${d + 1}`;
+                btn.innerHTML = `<span>Д${d + 1}</span><span class="day-count" id="dayCount${d}">0/10</span>`;
+                btn.onclick = () => {
+                    const allChecked = state.grid.every(row => row[d]);
+                    for (let e = 0; e < NUM_EXERCISES; e++) {
+                        state.grid[e][d] = !allChecked;
+                    }
+                    saveState();
+                    updateUI();
+                };
+                th.appendChild(btn);
+                headRow.appendChild(th);
+            }
+
+            tbody.innerHTML = '';
+            EXERCISES.forEach((ex, eIdx) => {
+                const tr = document.createElement('tr');
+
+                const labelTd = document.createElement('td');
+                labelTd.className = 'exercise-cell';
+                labelTd.innerHTML = `
+                    <div class="ex-row-inner">
+                        <span class="ex-num">${eIdx + 1}</span>
+                        <div>
+                            <div class="ex-title">${ex.title}</div>
+                            <div class="ex-desc">${ex.desc}</div>
+                        </div>
+                    </div>
+                `;
+                tr.appendChild(labelTd);
+
+                for (let d = 0; d < NUM_DAYS; d++) {
+                    const td = document.createElement('td');
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'check-cell-btn';
+                    btn.dataset.ex = eIdx;
+                    btn.dataset.day = d;
+                    btn.setAttribute('aria-label', `${ex.title} - Ден ${d + 1}`);
+                    btn.textContent = '✓';
+                    btn.onclick = () => {
+                        state.grid[eIdx][d] = !state.grid[eIdx][d];
+                        saveState();
+                        updateUI();
+                    };
+                    td.appendChild(btn);
+                    tr.appendChild(td);
+                }
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        function buildReadingGrid() {
+            const grid = document.getElementById('readingGrid');
+            grid.innerHTML = '';
+            for (let d = 0; d < NUM_DAYS; d++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'reading-day-btn';
+                btn.dataset.day = d;
+                btn.innerHTML = `
+                    <span class="r-day">Ден ${d + 1}</span>
+                    <span class="r-pages">10 страници</span>
+                    <span class="r-mark">📖</span>
+                `;
+                btn.onclick = () => {
+                    state.reading[d] = !state.reading[d];
+                    saveState();
+                    updateUI();
+                };
+                grid.appendChild(btn);
+            }
+        }
+
+        function buildHomeGrid() {
+            const grid = document.getElementById('homeGrid');
+            grid.innerHTML = '';
+            HOME_CHALLENGES.forEach((task, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'home-task-btn';
+                btn.dataset.idx = idx;
+                btn.innerHTML = `
+                    <span class="home-check">✓</span>
+                    <div>
+                        <span class="home-day-badge">Ден ${idx + 1}</span>
+                        <div class="home-title">${task.title}</div>
+                        <div class="home-desc">${task.desc}</div>
+                    </div>
+                `;
+                btn.onclick = () => {
+                    state.home[idx] = !state.home[idx];
+                    saveState();
+                    updateUI();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function updateUI() {
+            let sportDone = 0;
+            const dayTotals = Array(NUM_DAYS).fill(0);
+
+            document.querySelectorAll('.check-cell-btn').forEach(btn => {
+                const e = parseInt(btn.dataset.ex, 10);
+                const d = parseInt(btn.dataset.day, 10);
+                const checked = !!state.grid[e][d];
+                btn.classList.toggle('checked', checked);
+                if (checked) {
+                    sportDone++;
+                    dayTotals[d]++;
+                }
+            });
+
+            for (let d = 0; d < NUM_DAYS; d++) {
+                const dcEl = document.getElementById(`dayCount${d}`);
+                if (dcEl) dcEl.textContent = `${dayTotals[d]}/${NUM_EXERCISES}`;
+            }
+
+            let readingDone = 0;
+            document.querySelectorAll('.reading-day-btn').forEach(btn => {
+                const d = parseInt(btn.dataset.day, 10);
+                const checked = !!state.reading[d];
+                btn.classList.toggle('checked', checked);
+                btn.querySelector('.r-mark').textContent = checked ? '✅' : '📖';
+                if (checked) readingDone++;
+            });
+
+            let homeDone = 0;
+            document.querySelectorAll('.home-task-btn').forEach(btn => {
+                const idx = parseInt(btn.dataset.idx, 10);
+                const checked = !!state.home[idx];
+                btn.classList.toggle('checked', checked);
+                if (checked) homeDone++;
+            });
+
+            const totalDone = sportDone + readingDone + homeDone;
+            const pct = Math.round((totalDone / TOTAL_ALL) * 100);
+
+            document.getElementById('sportDoneText').textContent = `${sportDone} / ${TOTAL_SPORT}`;
+            document.getElementById('readingDoneText').textContent = `${readingDone} / ${TOTAL_READING}`;
+            document.getElementById('homeDoneText').textContent = `${homeDone} / ${TOTAL_HOME}`;
+            document.getElementById('totalDoneText').textContent = `${totalDone} / ${TOTAL_ALL}`;
+            document.getElementById('totalPctText').textContent = `${pct}%`;
+            document.getElementById('progressFill').style.width = `${pct}%`;
+            document.getElementById('pagesReadText').textContent = `Прочетени страници: ${readingDone * 10} / 100`;
+        }
+
+        /* =========================================================
+           ГЕНЕРИРАНЕ НА PNG СНИМКА, КОПИРАНЕ И ИЗТЕГЛЯНЕ
+           ========================================================= */
+        function drawRoundedRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        function generateResultCanvas() {
+            const name = document.getElementById('studentName').value.trim();
+            const cls = document.getElementById('studentClass').value.trim();
+            const book = document.getElementById('bookTitle').value.trim();
+
+            let sportDone = 0;
+            const dayTotals = Array(NUM_DAYS).fill(0);
+            for (let d = 0; d < NUM_DAYS; d++) {
+                for (let e = 0; e < NUM_EXERCISES; e++) {
+                    if (state.grid[e][d]) {
+                        sportDone++;
+                        dayTotals[d]++;
+                    }
+                }
+            }
+            const readingDone = state.reading.filter(Boolean).length;
+            const homeDone = state.home.filter(Boolean).length;
+            const totalDone = sportDone + readingDone + homeDone;
+            const pct = Math.round((totalDone / TOTAL_ALL) * 100);
+
+            const W = 1200;
+            const H = 980;
+            const canvas = document.createElement('canvas');
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+
+            // Фон
+            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+            bgGrad.addColorStop(0, '#0F3D1E');
+            bgGrad.addColorStop(0.5, '#1B5E20');
+            bgGrad.addColorStop(1, '#7F1D1D');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Бяла основна карта
+            drawRoundedRect(ctx, 32, 32, W - 64, H - 64, 24);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#F59E0B';
+            ctx.stroke();
+
+            // Червена заглавна лента
+            const headerGrad = ctx.createLinearGradient(52, 52, W - 52, 190);
+            headerGrad.addColorStop(0, '#C62828');
+            headerGrad.addColorStop(1, '#8E0000');
+            drawRoundedRect(ctx, 52, 52, W - 104, 134, 18);
+            ctx.fillStyle = headerGrad;
+            ctx.fill();
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 34px system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('🎄 10-дневно Коледно предизвикателство (3. клас)', 82, 106);
+
+            ctx.fillStyle = '#FDE68A';
+            ctx.font = 'bold 20px system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
+            const bookPart = book ? `   |   Книга: ${book.slice(0, 28)}` : '';
+            ctx.fillText(`Ученик: ${name}   |   Клас: ${cls}${bookPart}`, 82, 150);
+
+            // Обобщение
+            drawRoundedRect(ctx, 52, 206, W - 104, 68, 14);
+            ctx.fillStyle = '#E8F5E9';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#A5D6A7';
+            ctx.stroke();
+
+            ctx.fillStyle = '#1B5E20';
+            ctx.font = 'bold 22px system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(
+                `🏃 Спорт: ${sportDone}/100   •   📚 Четене: ${readingDone}/10 (${readingDone * 10} стр.)   •   🏠 Помощ: ${homeDone}/10   •   Общо: ${totalDone}/120 (${pct}%)`,
+                W / 2,
+                248
+            );
+
+            // Таблица 10x10 (Спорт)
+            const tableX = 52;
+            const tableY = 294;
+            const labelW = 476;
+            const dayColW = 62;
+            const headerH = 40;
+            const rowH = 38;
+            const tableW = labelW + dayColW * NUM_DAYS;
+
+            ctx.fillStyle = '#1B5E20';
+            ctx.fillRect(tableX, tableY, tableW, headerH);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 16px system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('🎅 Спортно упражнение', tableX + 16, tableY + 26);
+
+            ctx.textAlign = 'center';
+            for (let d = 0; d < NUM_DAYS; d++) {
+                ctx.fillText(`Д${d + 1}`, tableX + labelW + d * dayColW + dayColW / 2, tableY + 26);
+            }
+
+            for (let e = 0; e < NUM_EXERCISES; e++) {
+                const ry = tableY + headerH + e * rowH;
+                ctx.fillStyle = e % 2 === 0 ? '#FFFFFF' : '#FFFDF7';
+                ctx.fillRect(tableX, ry, tableW, rowH);
+
+                ctx.strokeStyle = '#E2E8F0';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(tableX, ry + rowH);
+                ctx.lineTo(tableX + tableW, ry + rowH);
+                ctx.stroke();
+
+                ctx.fillStyle = '#0F172A';
+                ctx.font = 'bold 15px system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText(`${e + 1}. ${EXERCISES[e].title}`, tableX + 16, ry + 25);
+
+                for (let d = 0; d < NUM_DAYS; d++) {
+                    const cx = tableX + labelW + d * dayColW;
+                    const checked = state.grid[e][d];
+
+                    ctx.strokeStyle = '#E2E8F0';
+                    ctx.beginPath();
+                    ctx.moveTo(cx, ry);
+                    ctx.lineTo(cx, ry + rowH);
+                    ctx.stroke();
+
+                    const bx = cx + (dayColW - 24) / 2;
+                    const by = ry + (rowH - 24) / 2;
+                    drawRoundedRect(ctx, bx, by, 24, 24, 5);
+                    if (checked) {
+                        ctx.fillStyle = '#2E7D32';
+                        ctx.fill();
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.font = 'bold 16px system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('✓', bx + 12, by + 18);
+                    } else {
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fill();
+                        ctx.strokeStyle = '#CBD5E1';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(tableX, tableY, tableW, headerH + rowH * NUM_EXERCISES);
+
+            // Мисия 2: Четене (ред от 10 квадратчета)
+            const readY = 740;
+            drawRoundedRect(ctx, 52, readY, W - 104, 82, 14);
+            ctx.fillStyle = '#EFF6FF';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#BFDBFE';
+            ctx.stroke();
+
+            ctx.fillStyle = '#1D4ED8';
+            ctx.font = 'bold 18px system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(`📚 Мисия 2: Четене (по 10 стр. на ден) — ${readingDone}/10 дни (${readingDone * 10} стр.)`, 74, readY + 30);
+
+            for (let d = 0; d < NUM_DAYS; d++) {
+                const bx = 74 + d * 104;
+                const by = readY + 42;
+                drawRoundedRect(ctx, bx, by, 92, 28, 7);
+                ctx.fillStyle = state.reading[d] ? '#1D4ED8' : '#FFFFFF';
+                ctx.fill();
+                ctx.strokeStyle = state.reading[d] ? '#1E40AF' : '#93C5FD';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                ctx.fillStyle = state.reading[d] ? '#FFFFFF' : '#1E3A8A';
+                ctx.font = 'bold 14px system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(state.reading[d] ? `✓ Д${d + 1}` : `Д${d + 1}`, bx + 46, by + 19);
+            }
+
+            // Мисия 3: Подреждане и помощ (ред от 10 квадратчета)
+            const homeY = 838;
+            drawRoundedRect(ctx, 52, homeY, W - 104, 82, 14);
+            ctx.fillStyle = '#F5F3FF';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#DDD6FE';
+            ctx.stroke();
+
+            ctx.fillStyle = '#7C3AED';
+            ctx.font = 'bold 18px system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(`🏠 Мисия 3: Подреждане на стаята и помощ у дома — ${homeDone}/10 предизвикателства`, 74, homeY + 30);
+
+            for (let d = 0; d < TOTAL_HOME; d++) {
+                const bx = 74 + d * 104;
+                const by = homeY + 42;
+                drawRoundedRect(ctx, bx, by, 92, 28, 7);
+                ctx.fillStyle = state.home[d] ? '#7C3AED' : '#FFFFFF';
+                ctx.fill();
+                ctx.strokeStyle = state.home[d] ? '#5B21B6' : '#C4B5FD';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                ctx.fillStyle = state.home[d] ? '#FFFFFF' : '#4C1D95';
+                ctx.font = 'bold 14px system-ui, -apple-system, "Segoe UI", Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(state.home[d] ? `✓ Д${d + 1}` : `Д${d + 1}`, bx + 46, by + 19);
+            }
+
+            return canvas;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('copyToast');
+            if (msg) toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4500);
+        }
+
+        function downloadCanvasAsPng(canvas, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        document.getElementById('copyResultBtn').onclick = () => {
+            if (!validateStudentInfo()) return;
+
+            const canvas = generateResultCanvas();
+            const dataUrl = canvas.toDataURL('image/png');
+
+            const previewCard = document.getElementById('previewCard');
+            const previewImg = document.getElementById('resultPreviewImg');
+            previewImg.src = dataUrl;
+            previewCard.classList.add('show');
+            previewCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            downloadCanvasAsPng(canvas, 'koledno_predizvikatelstvo_3klas_rezultat.png');
+
+            const instructionMsg = 'Снимката е готова! Прикачете я и я изпратете на m.petrova@7suvarna.com';
+            if (navigator.clipboard && typeof ClipboardItem !== 'undefined' && canvas.toBlob) {
+                canvas.toBlob((blob) => {
+                    if (!blob) {
+                        showToast(instructionMsg);
+                        return;
+                    }
+                    const item = new ClipboardItem({ 'image/png': blob });
+                    navigator.clipboard.write([item]).then(() => {
+                        showToast(instructionMsg);
+                    }).catch(() => {
+                        showToast(instructionMsg);
+                    });
+                }, 'image/png');
+            } else {
+                showToast(instructionMsg);
+            }
+        };
+
+        /* =========================================================
+           ИЗЧИСТВАНЕ НА НАПРЕДЪКА
+           ========================================================= */
+        const resetModal = document.getElementById('resetModal');
+        document.getElementById('resetBtn').onclick = () => resetModal.classList.add('show');
+        document.getElementById('cancelResetBtn').onclick = () => resetModal.classList.remove('show');
+        resetModal.onclick = (e) => {
+            if (e.target === resetModal) resetModal.classList.remove('show');
+        };
+        document.getElementById('confirmResetBtn').onclick = () => {
+            state.grid = Array.from({ length: NUM_EXERCISES }, () => Array(NUM_DAYS).fill(false));
+            state.reading = Array(NUM_DAYS).fill(false);
+            state.home = Array(TOTAL_HOME).fill(false);
+            saveState();
+            updateUI();
+            resetModal.classList.remove('show');
+        };
+
+        /* =========================================================
+           ЛЕКА АНИМАЦИЯ НА ПАДАЩИ СНЕЖИНКИ
+           ========================================================= */
+        function initSnow() {
+            const canvas = document.getElementById('snowCanvas');
+            const ctx = canvas.getContext('2d');
+            let w, h, flakes;
+
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+                const count = Math.min(60, Math.floor(w / 18));
+                flakes = Array.from({ length: count }, () => ({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: 1.5 + Math.random() * 3,
+                    vy: 0.5 + Math.random() * 1.1,
+                    vx: -0.4 + Math.random() * 0.8,
+                    alpha: 0.35 + Math.random() * 0.5
+                }));
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                flakes.forEach(f => {
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+                    ctx.fill();
+                    f.y += f.vy;
+                    f.x += f.vx;
+                    if (f.y > h + 5) {
+                        f.y = -5;
+                        f.x = Math.random() * w;
+                    }
+                    if (f.x > w + 5) f.x = -5;
+                    if (f.x < -5) f.x = w + 5;
+                });
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            draw();
+        }
+
+        /* =========================================================
+           ИНИЦИАЛИЗАЦИЯ
+           ========================================================= */
+        window.addEventListener('load', () => {
+            loadState();
+            buildSportTable();
+            buildReadingGrid();
+            buildHomeGrid();
+
+            const nameEl = document.getElementById('studentName');
+            const classEl = document.getElementById('studentClass');
+            const bookEl = document.getElementById('bookTitle');
+
+            nameEl.value = state.name;
+            classEl.value = state.cls;
+            bookEl.value = state.bookTitle;
+
+            nameEl.addEventListener('input', (e) => {
+                state.name = e.target.value;
+                saveState();
+                if (state.name.trim()) {
+                    nameEl.classList.remove('input-error');
+                    if (classEl.value.trim()) {
+                        document.getElementById('nameErrorMsg').classList.remove('show');
+                    }
+                }
+            });
+
+            classEl.addEventListener('change', (e) => {
+                state.cls = e.target.value;
+                saveState();
+                if (state.cls.trim()) {
+                    classEl.classList.remove('input-error');
+                    if (nameEl.value.trim()) {
+                        document.getElementById('nameErrorMsg').classList.remove('show');
+                    }
+                }
+            });
+
+            bookEl.addEventListener('input', (e) => {
+                state.bookTitle = e.target.value;
+                saveState();
+            });
+
+            updateUI();
+            initSnow();
+        });
+    </script>
+</body>
+</html>
